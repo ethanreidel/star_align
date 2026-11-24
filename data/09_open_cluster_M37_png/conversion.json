@@ -1,0 +1,15 @@
+{
+  "source": "data/09_open_cluster_M37",
+  "frame_count": 45,
+  "width": 3056,
+  "height": 2048,
+  "output": "8-bit grayscale PNG",
+  "bayer_conversion": "RGGB to grayscale",
+  "intensity_mapping": {
+    "scope": "global across all light frames",
+    "low_percentile": 0.5,
+    "low_value": 20425,
+    "high_percentile": 99.9,
+    "high_value": 46103
+  }
+}
