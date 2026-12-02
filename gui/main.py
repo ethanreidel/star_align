@@ -12,8 +12,8 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
+from kabsch import align_images  # noqa: E402
 from preprocess import preprocess  # noqa: E402
-from register import register_pair, rotate_translate  # noqa: E402
 
 
 images: dict[str, str | None] = {"fixed": None, "moving": None}
@@ -22,10 +22,8 @@ processed_arrays: dict[str, np.ndarray | None] = {"fixed": None, "moving": None}
 output_images: dict[str, str | None] = {"fixed": None, "moving": None}
 
 
-def as_data_url(event: events.UploadEventArguments, content: bytes | None = None) -> str:
+def as_data_url(event: events.UploadEventArguments, content: bytes) -> str:
     """Convert an uploaded image into a browser-displayable data URL."""
-    if content is None:
-        content = event.file.read()
     mime_type = event.file.content_type or mimetypes.guess_type(event.file.name)[0] or "application/octet-stream"
     encoded = base64.b64encode(content).decode("ascii")
     return f"data:{mime_type};base64,{encoded}"
@@ -38,8 +36,8 @@ def array_to_data_url(image: np.ndarray) -> str:
     return f"data:image/png;base64,{base64.b64encode(encoded).decode('ascii')}"
 
 
-def store_image(kind: str, event: events.UploadEventArguments) -> None:
-    content = event.file.read()
+async def store_image(kind: str, event: events.UploadEventArguments) -> None:
+    content = await event.file.read()
     decoded = cv2.imdecode(np.frombuffer(content, dtype=np.uint8), cv2.IMREAD_GRAYSCALE)
     if decoded is None:
         ui.notify(f"Could not read {event.file.name}.", type="negative")
@@ -55,6 +53,19 @@ def store_image(kind: str, event: events.UploadEventArguments) -> None:
     status.set_text(f"Loaded {kind} image: {event.file.name}")
 
 
+def preprocess_image(kind: str) -> np.ndarray:
+    """Run preprocessing and retain the labels needed for structural registration."""
+    image = image_arrays[kind]
+    if image is None:
+        raise ValueError(f"Upload the {kind} image first.")
+
+    _, dilated, _, _ = preprocess(image)
+    processed_arrays[kind] = dilated
+    processed_image_elements[kind].set_source(array_to_data_url(dilated))
+    processed_image_elements[kind].set_visibility(True)
+    return dilated
+
+
 def apply_preprocessing() -> None:
     available = [kind for kind in image_arrays if image_arrays[kind] is not None]
     if not available:
@@ -63,10 +74,7 @@ def apply_preprocessing() -> None:
 
     try:
         for kind in available:
-            _, dilated, _, _ = preprocess(image_arrays[kind])
-            processed_arrays[kind] = dilated
-            processed_image_elements[kind].set_source(array_to_data_url(dilated))
-            processed_image_elements[kind].set_visibility(True)
+            preprocess_image(kind)
     except (TypeError, ValueError, cv2.error) as error:
         ui.notify(f"Preprocessing failed: {error}", type="negative")
         return
@@ -75,29 +83,21 @@ def apply_preprocessing() -> None:
 
 
 def apply_registration() -> None:
-    fixed = processed_arrays["fixed"] if processed_arrays["fixed"] is not None else image_arrays["fixed"]
-    moving = processed_arrays["moving"] if processed_arrays["moving"] is not None else image_arrays["moving"]
-    if fixed is None or moving is None:
+    if image_arrays["fixed"] is None or image_arrays["moving"] is None:
         ui.notify("Upload both a fixed image and a moving image first.", type="warning")
         return
-    if fixed.shape != moving.shape:
-        ui.notify("Fixed and moving images must have the same dimensions.", type="warning")
-        return
-
     try:
-        translation_x, translation_y, theta = register_pair(fixed, moving)
-        height, width = moving.shape
-        center_x = (width - 1) / 2.0
-        center_y = (height - 1) / 2.0
-        cos_theta = np.cos(theta)
-        sin_theta = np.sin(theta)
-        matrix = np.array([
-            [cos_theta, -sin_theta, center_x - cos_theta * center_x + sin_theta * center_y + translation_x],
-            [sin_theta, cos_theta, center_y - sin_theta * center_x - cos_theta * center_y + translation_y],
-        ], dtype=np.float32)
-        registered = rotate_translate(moving, matrix)
+        fixed = image_arrays["fixed"]
+        moving = image_arrays["moving"]
+        if fixed.shape != moving.shape:
+            ui.notify("Fixed and moving images must have the same dimensions.", type="warning")
+            return
+
+        result = align_images(fixed, moving)
+        parameters = result.parameters
+        translation_x, translation_y, theta = parameters
         output_images["fixed"] = array_to_data_url(fixed)
-        output_images["moving"] = array_to_data_url(registered)
+        output_images["moving"] = array_to_data_url(result.registered_moving)
         for kind in ("fixed", "moving"):
             output_image_elements[kind].set_source(output_images[kind])
             output_image_elements[kind].set_visibility(True)
@@ -105,14 +105,14 @@ def apply_registration() -> None:
             f"Registration complete (x={translation_x:.2f}, y={translation_y:.2f}, "
             f"angle={np.degrees(theta):.2f} degrees)."
         )
-    except (TypeError, ValueError, cv2.error) as error:
+    except (TypeError, ValueError, np.linalg.LinAlgError, cv2.error) as error:
         ui.notify(f"Registration failed: {error}", type="negative")
 
 
 ui.page_title("Image Registration")
 with ui.column().classes("w-full max-w-5xl mx-auto p-6 gap-4"):
     ui.label("Image registration").classes("text-2xl font-bold")
-    ui.label("Upload images, preprocess them, then align the moving image to the fixed image.").classes("text-gray-600")
+    ui.label("Upload images, preprocess them, then align the moving image with Kabsch corner-centroid registration.").classes("text-gray-600")
 
     with ui.row().classes("w-full items-stretch gap-4"):
         input_images: dict[str, ui.image] = {}

@@ -5,6 +5,7 @@ Usage:
 """
 
 import argparse
+from dataclasses import dataclass
 from itertools import permutations
 import sys
 from pathlib import Path
@@ -19,6 +20,22 @@ if str(SRC_DIR) not in sys.path:
 
 from preprocess import preprocess  # noqa: E402
 from register import register_pair, rotate_translate  # noqa: E402
+
+
+@dataclass
+class AlignmentResult:
+    fixed_binary: np.ndarray
+    moving_binary: np.ndarray
+    fixed_structure: np.ndarray
+    moving_structure: np.ndarray
+    registered_structure: np.ndarray
+    registered_moving: np.ndarray
+    fixed_corners: np.ndarray
+    moving_corners: np.ndarray
+    initial_parameters: np.ndarray
+    parameters: np.ndarray
+    initial_error: float
+    refined_error: float
 
 
 def binarize_labels(labels: np.ndarray) -> np.ndarray:
@@ -160,6 +177,52 @@ def structure_error(fixed_structure: np.ndarray, moving_structure: np.ndarray, p
     return float(np.mean((registered.astype(np.float32) - fixed_structure) ** 2))
 
 
+def align_images(
+    fixed: np.ndarray,
+    moving: np.ndarray,
+    learning_rate: float = 1e-5,
+    iterations: int = 100,
+) -> AlignmentResult:
+    """Align a moving image with the structural-registration pipeline."""
+    if fixed.shape != moving.shape:
+        raise ValueError("Fixed and moving images must have the same dimensions.")
+
+    fixed_binary, fixed_structure, fixed_corners = extract_structure(fixed)
+    moving_binary, moving_structure, moving_corners = extract_structure(moving)
+    initial_parameters = estimate_registration_parameters(
+        fixed_corners,
+        moving_corners,
+        moving.shape,
+    )
+    refined_parameters = register_pair(
+        fixed_structure,
+        moving_structure,
+        translation_x=initial_parameters[0],
+        translation_y=initial_parameters[1],
+        theta=initial_parameters[2],
+        learning_rate=learning_rate,
+        iterations=iterations,
+    )
+    initial_error = structure_error(fixed_structure, moving_structure, initial_parameters)
+    refined_error = structure_error(fixed_structure, moving_structure, refined_parameters)
+    parameters = refined_parameters if refined_error < initial_error else initial_parameters
+    matrix = registration_matrix(parameters, moving.shape)
+    return AlignmentResult(
+        fixed_binary=fixed_binary,
+        moving_binary=moving_binary,
+        fixed_structure=fixed_structure,
+        moving_structure=moving_structure,
+        registered_structure=rotate_translate(moving_structure, matrix),
+        registered_moving=rotate_translate(moving, matrix),
+        fixed_corners=fixed_corners,
+        moving_corners=moving_corners,
+        initial_parameters=initial_parameters,
+        parameters=parameters,
+        initial_error=initial_error,
+        refined_error=refined_error,
+    )
+
+
 def save_image(output_dir: Path, name: str, image: np.ndarray) -> None:
     path = output_dir / name
     if not cv2.imwrite(str(path), image):
@@ -182,47 +245,28 @@ def main() -> None:
     moving = cv2.imread(str(arguments.moving), cv2.IMREAD_GRAYSCALE)
     if fixed is None or moving is None:
         raise ValueError("Both input paths must be readable images.")
-    if fixed.shape != moving.shape:
-        raise ValueError("Fixed and moving images must have the same dimensions.")
-
-    fixed_binary, fixed_structure, fixed_corners = extract_structure(fixed)
-    moving_binary, moving_structure, moving_corners = extract_structure(moving)
-    initial_parameters = estimate_registration_parameters(
-        fixed_corners,
-        moving_corners,
-        moving.shape,
-    )
-    refined_parameters = register_pair(
-        fixed_structure,
-        moving_structure,
-        translation_x=initial_parameters[0],
-        translation_y=initial_parameters[1],
-        theta=initial_parameters[2],
+    result = align_images(
+        fixed,
+        moving,
         learning_rate=arguments.learning_rate,
         iterations=arguments.iterations,
     )
-    initial_error = structure_error(fixed_structure, moving_structure, initial_parameters)
-    refined_error = structure_error(fixed_structure, moving_structure, refined_parameters)
-    parameters = refined_parameters if refined_error < initial_error else initial_parameters
-    matrix = registration_matrix(parameters, moving.shape)
-    registered_moving = rotate_translate(moving, matrix)
-    registered_structure = rotate_translate(moving_structure, matrix)
 
     arguments.output_dir.mkdir(parents=True, exist_ok=True)
-    save_image(arguments.output_dir, "fixed_binary_labels.png", fixed_binary)
-    save_image(arguments.output_dir, "moving_binary_labels.png", moving_binary)
-    save_image(arguments.output_dir, "fixed_structure.png", fixed_structure)
-    save_image(arguments.output_dir, "moving_structure.png", moving_structure)
-    save_image(arguments.output_dir, "registered_structure.png", registered_structure)
-    save_image(arguments.output_dir, "registered_moving.png", registered_moving)
+    save_image(arguments.output_dir, "fixed_binary_labels.png", result.fixed_binary)
+    save_image(arguments.output_dir, "moving_binary_labels.png", result.moving_binary)
+    save_image(arguments.output_dir, "fixed_structure.png", result.fixed_structure)
+    save_image(arguments.output_dir, "moving_structure.png", result.moving_structure)
+    save_image(arguments.output_dir, "registered_structure.png", result.registered_structure)
+    save_image(arguments.output_dir, "registered_moving.png", result.registered_moving)
 
-    print(f"Fixed corners: {fixed_corners}")
-    print(f"Moving corners: {moving_corners}")
-    print(f"Initial parameters (x, y, angle radians): {initial_parameters}")
-    print(f"Structure error, initial/refined: {initial_error:.2f}/{refined_error:.2f}")
+    print(f"Fixed corners: {result.fixed_corners}")
+    print(f"Moving corners: {result.moving_corners}")
+    print(f"Initial parameters (x, y, angle radians): {result.initial_parameters}")
+    print(f"Structure error, initial/refined: {result.initial_error:.2f}/{result.refined_error:.2f}")
     print(
         "Registration parameters "
-        f"(x, y, angle radians): {parameters}"
+        f"(x, y, angle radians): {result.parameters}"
     )
     print(f"Wrote alignment artifacts to {arguments.output_dir}")
 
