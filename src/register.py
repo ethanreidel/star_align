@@ -1,76 +1,149 @@
 import numpy as np
 import cv2 
 import matplotlib.pyplot as plt
-# def register(img):
 
-# img = cv2.imread("output.jpg", cv2.IMREAD_GRAYSCALE)
-# kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5,5))
-# opening = cv2.morphologyEx(img, cv2.MORPH_OPEN, kernel)
-# #fft = np.fft.fftshift(np.fft.fft2(img))
+#MSE optimization via minimization
 
-# cv2.imshow("opening", opening)
+def conv2d(img, kernel):
+    """
+    performs convolution (actually cross-correlation) with given kernel    
+    """
 
-# #cv2.imshow("fft", fft.real)
-# cv2.waitKey(0)
+    rows, cols = img.shape
+    k_rows, k_cols = kernel.shape
 
+    if k_rows != k_cols or k_rows % 2 ==0 or k_cols % 2 == 0:
+        raise ValueError("invalid kernel shape, only accepts odd shaped kernels at this point")
 
-img = cv2.imread("output.jpg", cv2.IMREAD_GRAYSCALE) #might be wise to erode/figure out a way to remove tiny stars
+    start = (k_rows//2, k_cols//2)
+    output = np.zeros((rows, cols), dtype=np.float32)
 
-#kernel = np.ones((5, 5), np.uint8)
-kernel = np.array([[0, 0, 1, 1, 1, 0, 0],
-                   [0, 1, 1, 1, 1, 1, 0],
-                   [1, 1, 1, 1, 1, 1, 1],
-                   [1, 1, 1, 1, 1, 1, 1],
-                   [1, 1, 1, 1, 1, 1, 1],
-                   [0, 1, 1, 1, 1, 1, 0],
-                   [0, 0, 1, 1, 1, 0, 0]], np.uint8)
-# Apply erosion
-opening = cv2.morphologyEx(img, cv2.MORPH_OPEN, kernel)
-dilate = cv2.dilate(opening, kernel)
-plt.imshow(dilate, cmap="gray")
-plt.show()
-num_labels, labels, stats, centroids = cv2.connectedComponentsWithStats(dilate, connectivity=8)
+    for row in range(start[0], rows - start[0]):
+        for col in range(start[1], cols - start[1]):
+            total = 0
+            k_row = 0
+            for sub_row in range(row - start[0], row + start[0]+1):
+                k_col = 0
+                for sub_col in range(col - start[1], col + start[1]+1):
+                    total += (img[sub_row, sub_col] * kernel[k_row, k_col])
+                    k_col+=1
+                k_row+=1        
+            else:
+                output[row, col] = total
+    return output
 
-labels_binary = np.where(labels > 1, 255, 0)
+def sobel_gradient(img):
+    sobel_x = np.array([[-1, 0, 1],
+                    [-2, 0, 2],
+                    [-1, 0, 1]])
 
- #centroid locatiosn pixel x, y pair
- #what to do after finding centroids? group them.
+    sobel_y = np.array([[-1, -2, -1],
+                    [0, 0, 0],
+                    [1, 2, 1]])
 
-#otsu for threshodling -> connected components for finding locations of blobs -> now we need to create some structure within it
+    img_sobel_vertical_edges = conv2d(img.astype(np.float32), sobel_x)
+    img_sobel_horizontal_edges = conv2d(img.astype(np.float32), sobel_y)
 
-#structure via (min, min), (min, max), (max, min), (max, max) of centroids
-np.set_printoptions(suppress=True)
-rounded = np.round(centroids, decimals=2)
-sorted_indices_rows = np.argsort(rounded[:, 0])
-sorted_indices_cols = np.argsort(rounded[:, 1])
-sorted_rows = rounded[sorted_indices_rows]
-sorted_cols = rounded[sorted_indices_cols]
+    return img_sobel_vertical_edges, img_sobel_horizontal_edges
 
-r1, r2 = sorted_rows[0], sorted_rows[-1]
-c1, c2 = sorted_cols[0], sorted_cols[-1]
-print(r1, r2, c1, c2)
+def fast_sobel(img):
+    sobel_x = np.array([[-1, 0, 1],
+                        [-2, 0, 2],
+                        [-1, 0, 1]])
+    
+    sobel_y = np.array([[-1, -2, -1],
+                    [0, 0, 0],
+                    [1, 2, 1]])
 
-cv2.circle(labels_binary, r1[::-1], radius = 50, color=(255, 0, 0))
-cv2.circle(labels_binary, r2[::-1], radius = 50, color=(255, 0, 0))
-cv2.circle(labels_binary, c1[::-1], radius = 50, color=(255, 0, 0))
-cv2.circle(labels_binary, c2[::-1], radius = 50, color=(255, 0, 0))
+    img_sobel_vertical_edges = cv2.filter2D(img.astype(np.float32), -1, sobel_x)
+    img_sobel_horizontal_edges = cv2.filter2D(img.astype(np.float32), -1, sobel_y)
 
-
-
-
-
-
-
-plt.imshow(labels_binary, cmap="gray")
-plt.show()
+    return img_sobel_vertical_edges, img_sobel_horizontal_edges
 
 
-# plt.imshow(output)
-# plt.show()
+def rotate_translate(img, homogeneous_matrix):
+    return cv2.warpAffine(
+        img,
+        homogeneous_matrix,
+        (img.shape[1], img.shape[0]),
+        flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP,
+    )
 
-# plt.imshow(img, cmap="gray")
-# for i in range(1, num_labels):
-#     cx, cy = centroids[i]
-#     plt.text(cx, cy, str(i), color='blue', ha='center', va='center', fontsize=1)
-# plt.axis("off")
-# plt.show()
+
+def gradient_descent_step(fixed, moving, theta, translation_x, translation_y, learning_rate):
+    #gradient descent: new params vector = p - lr * grad(L w.r.t. parameters)
+    #so shapes: [tx, ty, theta] - scalar * [dtx, dty, dtheta] = [new_tx, new_ty, new_theta]
+
+    if fixed.shape != moving.shape:
+        raise ValueError("fixed and moving images must have the same shape")
+
+    fixed = fixed.astype(np.float32, copy=False)
+    moving = moving.astype(np.float32, copy=False)
+
+    height, width = moving.shape
+    center_x = (width - 1) / 2.0
+    center_y = (height - 1) / 2.0
+    cos_theta = np.cos(theta)
+    sin_theta = np.sin(theta)
+    rotation_translation_matrix = np.array([
+        [cos_theta, -sin_theta, center_x - cos_theta * center_x + sin_theta * center_y + translation_x],
+        [sin_theta, cos_theta, center_y - sin_theta * center_x - cos_theta * center_y + translation_y],
+    ], dtype=np.float32)
+
+    #grad_x, grad_y = sobel_gradient(moving)
+
+    grad_x, grad_y = fast_sobel(moving)
+
+    moving_warped = rotate_translate(moving, rotation_translation_matrix)
+    grad_x_warped = rotate_translate(grad_x, rotation_translation_matrix)
+    grad_y_warped = rotate_translate(grad_y, rotation_translation_matrix)
+
+    residual = moving_warped - fixed
+
+    y, x = np.indices(fixed.shape, dtype=np.float32)
+    moving_x = cos_theta * (x - center_x) - sin_theta * (y - center_y) + center_x + translation_x
+    moving_y = sin_theta * (x - center_x) + cos_theta * (y - center_y) + center_y + translation_y
+    valid = (moving_x >= 0) & (moving_x < width) & (moving_y >= 0) & (moving_y < height)
+    N = max(int(np.count_nonzero(valid)), 1)
+
+    dI_dtheta = (
+        grad_x_warped * (-sin_theta * (x - center_x) - cos_theta * (y - center_y))
+        + grad_y_warped * (cos_theta * (x - center_x) - sin_theta * (y - center_y))
+    )
+
+    parameters = np.array([translation_x, translation_y, theta])
+
+    gradient = (2 / N) * np.array([
+        np.sum(residual[valid] * grad_x_warped[valid]),
+        np.sum(residual[valid] * grad_y_warped[valid]),
+        np.sum(residual[valid] * dI_dtheta[valid]),
+    ])
+
+    new_params = parameters - learning_rate * gradient
+    return new_params
+
+
+def register_pair(
+    fixed,
+    moving,
+    theta=0.0,
+    translation_x=0.0,
+    translation_y=0.0,
+    learning_rate=1e-5,
+    iterations=100,
+):
+    """Run a fixed number of gradient-descent registration steps."""
+    parameters = np.array([translation_x, translation_y, theta], dtype=np.float64)
+
+    for _ in range(iterations):
+        parameters = gradient_descent_step(
+            fixed,
+            moving,
+            theta=parameters[2],
+            translation_x=parameters[0],
+            translation_y=parameters[1],
+            learning_rate=learning_rate,
+        )
+        
+
+    return parameters

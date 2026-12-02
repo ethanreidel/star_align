@@ -1,0 +1,28 @@
+{
+    "StackedInfo": {
+        "bayer": "rggb",
+        "captureParams": {
+            "autoExposure": true,
+            "binning": 1,
+            "exposure": 30.0,
+            "iso": 200,
+            "temperature": 26.5
+        },
+        "celestial": {
+            "first": 1.5374536964999082,
+            "second": 0.5681025190828687
+        },
+        "dateTime": "2025-12-11T19:06:06-0800",
+        "filter": "Clear",
+        "fovX": 0.02189285686932017,
+        "fovY": 0.014671975601117918,
+        "imageHeight": 2048,
+        "imageWidth": 3056,
+        "objectName": "Messier 37",
+        "orientation": 6.278445946656434,
+        "stackedDepth": 63,
+        "stretchBackground": 0.035,
+        "stretchStrength": 0.85,
+        "totalDurationMs": 1890000.0
+    }
+}

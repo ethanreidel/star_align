@@ -1,0 +1,19 @@
+{
+    "averageBrightness": 4968.918563123773,
+    "bayerPattern": "rggb",
+    "biasAverageBrightness": 4995.81703130113,
+    "biasFileName": "bias0009.fits",
+    "biasStandardDeviation": 32.227487672289065,
+    "binning": 1,
+    "bitDepth": 16,
+    "cameraID": "Origin178-00000000000000000",
+    "cameraType": "Origin178",
+    "captureTemperatureC": 23.1,
+    "dateTaken": "2025-12-05 22:42:26",
+    "exposureTimeMS": 30000.0,
+    "fileName": "dark0009.fits",
+    "gain": 19.562736659970323,
+    "iso": 200,
+    "numberOfExposures": 9,
+    "standardDeviation": 645.8267582433575
+}

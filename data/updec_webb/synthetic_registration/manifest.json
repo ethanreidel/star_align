@@ -1,0 +1,749 @@
+{
+  "description": "Synthetic moving images generated from UPdec-Webb PNGs with known rigid transforms.",
+  "coordinate_convention": "OpenCV warpAffine matrix maps fixed source coordinates into the generated moving image.",
+  "interpolation": "INTER_LINEAR",
+  "border_mode": "BORDER_CONSTANT",
+  "border_value": 0,
+  "pairs": [
+    {
+      "fixed": "data/updec_webb/F277Wb_png/F277Wb_UPDC-v2_iter0_i2d.png",
+      "moving": "data/updec_webb/synthetic_registration/F277Wb_UPDC-v2_iter0_i2d__moving.png",
+      "dimensions": [
+        4752,
+        4752
+      ],
+      "rotation_degrees": -2.4,
+      "translation_pixels": {
+        "x": -18,
+        "y": 11
+      },
+      "fixed_to_moving_matrix": [
+        [
+          0.9991228300988584,
+          -0.04187565372919962,
+          83.58070894569079
+        ],
+        [
+          0.04187565372919962,
+          0.9991228300988584,
+          -86.41239757546583
+        ]
+      ],
+      "moving_to_fixed_matrix": [
+        [
+          0.9991228300988583,
+          0.041875653729199616,
+          -79.8888188247074
+        ],
+        [
+          -0.041875653729199616,
+          0.9991228300988583,
+          89.8365960474779
+        ]
+      ]
+    },
+    {
+      "fixed": "data/updec_webb/F277Wb_png/F277Wb_UPDC-v2_iter10_i2d.png",
+      "moving": "data/updec_webb/synthetic_registration/F277Wb_UPDC-v2_iter10_i2d__moving.png",
+      "dimensions": [
+        4752,
+        4752
+      ],
+      "rotation_degrees": -1.9,
+      "translation_pixels": {
+        "x": 13,
+        "y": -9
+      },
+      "fixed_to_moving_matrix": [
+        [
+          0.9994502159417572,
+          -0.033155178388526274,
+          93.0829907735233
+        ],
+        [
+          0.033155178388526274,
+          0.9994502159417572,
+          -86.47041692875354
+        ]
+      ],
+      "moving_to_fixed_matrix": [
+        [
+          0.9994502159417571,
+          0.033155178388526274,
+          -90.16487313049939
+        ],
+        [
+          -0.033155178388526274,
+          0.9994502159417572,
+          89.5090600360502
+        ]
+      ]
+    },
+    {
+      "fixed": "data/updec_webb/F277Wb_png/F277Wb_UPDC-v2_iter1_i2d.png",
+      "moving": "data/updec_webb/synthetic_registration/F277Wb_UPDC-v2_iter1_i2d__moving.png",
+      "dimensions": [
+        4752,
+        4752
+      ],
+      "rotation_degrees": -1.5,
+      "translation_pixels": {
+        "x": -7,
+        "y": -16
+      },
+      "fixed_to_moving_matrix": [
+        [
+          0.9996573249755573,
+          -0.026176948307873153,
+          56.01062503758256
+        ],
+        [
+          0.026176948307873153,
+          0.9996573249755573,
+          -77.38223332143066
+        ]
+      ],
+      "moving_to_fixed_matrix": [
+        [
+          0.9996573249755573,
+          0.026176948307873153,
+          -53.96580087367588
+        ],
+        [
+          -0.026176948307873153,
+          0.9996573249755573,
+          78.82190359903626
+        ]
+      ]
+    },
+    {
+      "fixed": "data/updec_webb/F277Wb_png/F277Wb_UPDC-v2_iter2_i2d.png",
+      "moving": "data/updec_webb/synthetic_registration/F277Wb_UPDC-v2_iter2_i2d__moving.png",
+      "dimensions": [
+        4752,
+        4752
+      ],
+      "rotation_degrees": -1.1,
+      "translation_pixels": {
+        "x": 21,
+        "y": 5
+      },
+      "fixed_to_moving_matrix": [
+        [
+          0.9998157121216442,
+          -0.01919744239968967,
+          67.050991140636
+        ],
+        [
+          0.01919744239968967,
+          0.9998157121216442,
+          -40.175255142689316
+        ]
+      ],
+      "moving_to_fixed_matrix": [
+        [
+          0.9998157121216442,
+          0.01919744239968967,
+          -66.26737230924242
+        ],
+        [
+          -0.01919744239968967,
+          0.9998157121216443,
+          41.455058870421134
+        ]
+      ]
+    },
+    {
+      "fixed": "data/updec_webb/F277Wb_png/F277Wb_UPDC-v2_iter3_i2d.png",
+      "moving": "data/updec_webb/synthetic_registration/F277Wb_UPDC-v2_iter3_i2d__moving.png",
+      "dimensions": [
+        4752,
+        4752
+      ],
+      "rotation_degrees": -0.7,
+      "translation_pixels": {
+        "x": -12,
+        "y": 18
+      },
+      "fixed_to_moving_matrix": [
+        [
+          0.999925369660452,
+          -0.012217000835247169,
+          17.204915671313373
+        ],
+        [
+          0.012217000835247169,
+          0.999925369660452,
+          -10.850272297781174
+        ]
+      ],
+      "moving_to_fixed_matrix": [
+        [
+          0.999925369660452,
+          0.012217000835247169,
+          -17.071073876890278
+        ],
+        [
+          -0.012217000835247169,
+          0.999925369660452,
+          11.059655007402194
+        ]
+      ]
+    },
+    {
+      "fixed": "data/updec_webb/F277Wb_png/F277Wb_UPDC-v2_iter4_i2d.png",
+      "moving": "data/updec_webb/synthetic_registration/F277Wb_UPDC-v2_iter4_i2d__moving.png",
+      "dimensions": [
+        4752,
+        4752
+      ],
+      "rotation_degrees": -0.3,
+      "translation_pixels": {
+        "x": 8,
+        "y": -13
+      },
+      "fixed_to_moving_matrix": [
+        [
+          0.9999862922474267,
+          -0.00523596383141958,
+          20.473219683566974
+        ],
+        [
+          0.00523596383141958,
+          0.9999862922474267,
+          -25.408080443338868
+        ]
+      ],
+      "moving_to_fixed_matrix": [
+        [
+          0.9999862922474269,
+          0.00523596383141958,
+          -20.339903251510055
+        ],
+        [
+          -0.00523596383141958,
+          0.9999862922474267,
+          25.514929193434654
+        ]
+      ]
+    },
+    {
+      "fixed": "data/updec_webb/F277Wb_png/F277Wb_UPDC-v2_iter5_i2d.png",
+      "moving": "data/updec_webb/synthetic_registration/F277Wb_UPDC-v2_iter5_i2d__moving.png",
+      "dimensions": [
+        4752,
+        4752
+      ],
+      "rotation_degrees": 0.2,
+      "translation_pixels": {
+        "x": 16,
+        "y": 7
+      },
+      "fixed_to_moving_matrix": [
+        [
+          0.9999939076577904,
+          0.003490651415223732,
+          7.720687642518438
+        ],
+        [
+          -0.003490651415223732,
+          0.9999939076577904,
+          15.308263167661615
+        ]
+      ],
+      "moving_to_fixed_matrix": [
+        [
+          0.9999939076577903,
+          -0.0034906514152237313,
+          -7.667204794956411
+        ],
+        [
+          0.0034906514152237313,
+          0.9999939076577903,
+          -15.335120133729617
+        ]
+      ]
+    },
+    {
+      "fixed": "data/updec_webb/F277Wb_png/F277Wb_UPDC-v2_iter6_i2d.png",
+      "moving": "data/updec_webb/synthetic_registration/F277Wb_UPDC-v2_iter6_i2d__moving.png",
+      "dimensions": [
+        4752,
+        4752
+      ],
+      "rotation_degrees": 0.6,
+      "translation_pixels": {
+        "x": -20,
+        "y": -4
+      },
+      "fixed_to_moving_matrix": [
+        [
+          0.9999451693655121,
+          0.010471784116245792,
+          -44.75068147265685
+        ],
+        [
+          -0.010471784116245792,
+          0.9999451693655121,
+          21.01123664774315
+        ]
+      ],
+      "moving_to_fixed_matrix": [
+        [
+          0.999945169365512,
+          -0.010471784116245789,
+          44.96825289858845
+        ],
+        [
+          0.01047178411624579,
+          0.999945169365512,
+          -20.541465112869837
+        ]
+      ]
+    },
+    {
+      "fixed": "data/updec_webb/F277Wb_png/F277Wb_UPDC-v2_iter7_i2d.png",
+      "moving": "data/updec_webb/synthetic_registration/F277Wb_UPDC-v2_iter7_i2d__moving.png",
+      "dimensions": [
+        4752,
+        4752
+      ],
+      "rotation_degrees": 1.0,
+      "translation_pixels": {
+        "x": 5,
+        "y": 19
+      },
+      "fixed_to_moving_matrix": [
+        [
+          0.9998476951563913,
+          0.01745240643728351,
+          -36.10504138657128
+        ],
+        [
+          -0.01745240643728351,
+          0.9998476951563913,
+          60.82879400339997
+        ]
+      ],
+      "moving_to_fixed_matrix": [
+        [
+          0.9998476951563913,
+          -0.01745240643728351,
+          37.16115124992655
+        ],
+        [
+          0.01745240643728351,
+          0.9998476951563912,
+          -60.18940962672898
+        ]
+      ]
+    },
+    {
+      "fixed": "data/updec_webb/F277Wb_png/F277Wb_UPDC-v2_iter8_i2d.png",
+      "moving": "data/updec_webb/synthetic_registration/F277Wb_UPDC-v2_iter8_i2d__moving.png",
+      "dimensions": [
+        4752,
+        4752
+      ],
+      "rotation_degrees": 1.4,
+      "translation_pixels": {
+        "x": -14,
+        "y": -8
+      },
+      "fixed_to_moving_matrix": [
+        [
+          0.9997014897811831,
+          0.024432178152653153,
+          -71.34159501079498
+        ],
+        [
+          -0.024432178152653153,
+          0.9997014897811831,
+          50.76011557061281
+        ]
+      ],
+      "moving_to_fixed_matrix": [
+        [
+          0.9997014897811832,
+          -0.02443217815265316,
+          72.56047900232805
+        ],
+        [
+          0.024432178152653156,
+          0.9997014897811832,
+          -49.00193259840849
+        ]
+      ]
+    },
+    {
+      "fixed": "data/updec_webb/F277Wb_png/F277Wb_UPDC-v2_iter9_i2d.png",
+      "moving": "data/updec_webb/synthetic_registration/F277Wb_UPDC-v2_iter9_i2d__moving.png",
+      "dimensions": [
+        4752,
+        4752
+      ],
+      "rotation_degrees": 1.8,
+      "translation_pixels": {
+        "x": 11,
+        "y": 14
+      },
+      "fixed_to_moving_matrix": [
+        [
+          0.9995065603657316,
+          0.03141075907812829,
+          -62.45955099861109
+        ],
+        [
+          -0.03141075907812829,
+          0.9995065603657316,
+          89.80437614065454
+        ]
+      ],
+      "moving_to_fixed_matrix": [
+        [
+          0.9995065603657314,
+          -0.031410759078128285,
+          65.24955460372547
+        ],
+        [
+          0.031410759078128285,
+          0.9995065603657315,
+          -87.79816119359054
+        ]
+      ]
+    },
+    {
+      "fixed": "data/updec_webb/F356Wb_png/F356Wb_UPDC-v2_iter0_i2d.png",
+      "moving": "data/updec_webb/synthetic_registration/F356Wb_UPDC-v2_iter0_i2d__moving.png",
+      "dimensions": [
+        4700,
+        4700
+      ],
+      "rotation_degrees": 2.2,
+      "translation_pixels": {
+        "x": -6,
+        "y": 6
+      },
+      "fixed_to_moving_matrix": [
+        [
+          0.9992629164106211,
+          0.038387809087519945,
+          -94.47920492063156
+        ],
+        [
+          -0.038387809087519945,
+          0.9992629164106211,
+          97.94349779071217
+        ]
+      ],
+      "moving_to_fixed_matrix": [
+        [
+          0.9992629164106213,
+          -0.03838780908751995,
+          98.16940214370081
+        ],
+        [
+          0.03838780908751995,
+          0.9992629164106213,
+          -94.2444555645704
+        ]
+      ]
+    },
+    {
+      "fixed": "data/updec_webb/F356Wb_png/F356Wb_UPDC-v2_iter10_i2d.png",
+      "moving": "data/updec_webb/synthetic_registration/F356Wb_UPDC-v2_iter10_i2d__moving.png",
+      "dimensions": [
+        4752,
+        4752
+      ],
+      "rotation_degrees": -2.1,
+      "translation_pixels": {
+        "x": 19,
+        "y": -15
+      },
+      "fixed_to_moving_matrix": [
+        [
+          0.9993283937786562,
+          -0.036643708706556276,
+          107.6611882686905
+        ],
+        [
+          0.036643708706556276,
+          0.9993283937786562,
+          -100.46971550486492
+        ]
+      ],
+      "moving_to_fixed_matrix": [
+        [
+          0.9993283937786563,
+          0.03664370870655627,
+          -103.90729935606115
+        ],
+        [
+          -0.036643708706556276,
+          0.9993283937786561,
+          104.34734464079482
+        ]
+      ]
+    },
+    {
+      "fixed": "data/updec_webb/F356Wb_png/F356Wb_UPDC-v2_iter1_i2d.png",
+      "moving": "data/updec_webb/synthetic_registration/F356Wb_UPDC-v2_iter1_i2d__moving.png",
+      "dimensions": [
+        4752,
+        4752
+      ],
+      "rotation_degrees": -1.3,
+      "translation_pixels": {
+        "x": -17,
+        "y": 4
+      },
+      "fixed_to_moving_matrix": [
+        [
+          0.9997426093226983,
+          -0.022687333572781358,
+          37.516664818197306
+        ],
+        [
+          0.022687333572781358,
+          0.9997426093226983,
+          -49.29354431965971
+        ]
+      ],
+      "moving_to_fixed_matrix": [
+        [
+          0.9997426093226983,
+          0.022687333572781358,
+          -36.388669295464844
+        ],
+        [
+          -0.02268733357278136,
+          0.9997426093226983,
+          50.13200971016934
+        ]
+      ]
+    },
+    {
+      "fixed": "data/updec_webb/F356Wb_png/F356Wb_UPDC-v2_iter2_i2d.png",
+      "moving": "data/updec_webb/synthetic_registration/F356Wb_UPDC-v2_iter2_i2d__moving.png",
+      "dimensions": [
+        4752,
+        4752
+      ],
+      "rotation_degrees": -0.5,
+      "translation_pixels": {
+        "x": 9,
+        "y": -19
+      },
+      "fixed_to_moving_matrix": [
+        [
+          0.9999619230641713,
+          -0.008726535498373935,
+          29.824719143665437
+        ],
+        [
+          0.008726535498373935,
+          0.9999619230641713,
+          -39.6437775446075
+        ]
+      ],
+      "moving_to_fixed_matrix": [
+        [
+          0.9999619230641713,
+          0.008726535498373935,
+          -29.47763067771584
+        ],
+        [
+          -0.008726535498373935,
+          0.9999619230641713,
+          39.90253450137016
+        ]
+      ]
+    },
+    {
+      "fixed": "data/updec_webb/F356Wb_png/F356Wb_UPDC-v2_iter3_i2d.png",
+      "moving": "data/updec_webb/synthetic_registration/F356Wb_UPDC-v2_iter3_i2d__moving.png",
+      "dimensions": [
+        4752,
+        4752
+      ],
+      "rotation_degrees": 0.4,
+      "translation_pixels": {
+        "x": -4,
+        "y": 12
+      },
+      "fixed_to_moving_matrix": [
+        [
+          0.9999756307053947,
+          0.0069812602979615525,
+          -20.529573023974567
+        ],
+        [
+          -0.0069812602979615525,
+          0.9999756307053947,
+          28.645375911938732
+        ]
+      ],
+      "moving_to_fixed_matrix": [
+        [
+          0.999975630705395,
+          -0.006981260297961553,
+          20.72905355833563
+        ],
+        [
+          0.006981260297961553,
+          0.9999756307053949,
+          -28.50135555124768
+        ]
+      ]
+    },
+    {
+      "fixed": "data/updec_webb/F356Wb_png/F356Wb_UPDC-v2_iter4_i2d.png",
+      "moving": "data/updec_webb/synthetic_registration/F356Wb_UPDC-v2_iter4_i2d__moving.png",
+      "dimensions": [
+        4752,
+        4752
+      ],
+      "rotation_degrees": 1.2,
+      "translation_pixels": {
+        "x": 22,
+        "y": -6
+      },
+      "fixed_to_moving_matrix": [
+        [
+          0.9997806834748455,
+          0.020942419883356957,
+          -27.23809357908904
+        ],
+        [
+          -0.020942419883356957,
+          0.9997806834748455,
+          44.28028570662322
+        ]
+      ],
+      "moving_to_fixed_matrix": [
+        [
+          0.9997806834748454,
+          -0.020942419883356957,
+          28.15945615087655
+        ],
+        [
+          0.02094241988335696,
+          0.9997806834748456,
+          -43.70014271567374
+        ]
+      ]
+    },
+    {
+      "fixed": "data/updec_webb/F356Wb_png/F356Wb_UPDC-v2_iter5_i2d.png",
+      "moving": "data/updec_webb/synthetic_registration/F356Wb_UPDC-v2_iter5_i2d__moving.png",
+      "dimensions": [
+        4752,
+        4752
+      ],
+      "rotation_degrees": 2.0,
+      "translation_pixels": {
+        "x": -10,
+        "y": 16
+      },
+      "fixed_to_moving_matrix": [
+        [
+          0.9993908270190958,
+          0.03489949670250097,
+          -91.47380916251383
+        ],
+        [
+          -0.03489949670250097,
+          0.9993908270190958,
+          100.36859916777077
+        ]
+      ],
+      "moving_to_fixed_matrix": [
+        [
+          0.9993908270190955,
+          -0.03489949670250096,
+          94.92089938520188
+        ],
+        [
+          0.03489949670250096,
+          0.9993908270190957,
+          -97.11506742779419
+        ]
+      ]
+    },
+    {
+      "fixed": "data/updec_webb/F356Wb_png/F356Wb_UPDC-v2_iter6_i2d.png",
+      "moving": "data/updec_webb/synthetic_registration/F356Wb_UPDC-v2_iter6_i2d__moving.png",
+      "dimensions": [
+        4752,
+        4752
+      ],
+      "rotation_degrees": -1.7,
+      "translation_pixels": {
+        "x": 15,
+        "y": -11
+      },
+      "fixed_to_moving_matrix": [
+        [
+          0.999559860119384,
+          -0.029666244085110757,
+          86.53276830256672
+        ],
+        [
+          0.029666244085110757,
+          0.999559860119384,
+          -80.4412235898796
+        ]
+      ],
+      "moving_to_fixed_matrix": [
+        [
+          0.999559860119384,
+          0.029666244085110757,
+          -84.10829280673433
+        ],
+        [
+          -0.029666244085110757,
+          0.999559860119384,
+          82.97292042515642
+        ]
+      ]
+    },
+    {
+      "fixed": "data/updec_webb/F356Wb_png/F356Wb_UPDC-v2_iter7_i2d.png",
+      "moving": "data/updec_webb/synthetic_registration/F356Wb_UPDC-v2_iter7_i2d__moving.png",
+      "dimensions": [
+        4752,
+        4752
+      ],
+      "rotation_degrees": 0.9,
+      "translation_pixels": {
+        "x": -8,
+        "y": 3
+      },
+      "fixed_to_moving_matrix": [
+        [
+          0.9998766324816606,
+          0.015707317311820675,
+          -45.02746470931148
+        ],
+        [
+          -0.015707317311820675,
+          0.9998766324816606,
+          40.61370715646037
+        ]
+      ],
+      "moving_to_fixed_matrix": [
+        [
+          0.9998766324816606,
+          -0.01570731731182068,
+          45.65984216824906
+        ],
+        [
+          0.01570731731182068,
+          0.9998766324816607,
+          -39.90143606826196
+        ]
+      ]
+    }
+  ]
+}

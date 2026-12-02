@@ -1,0 +1,21 @@
+{
+  "source": "UPdec-Webb, China-VO DOI 10.12149/101436",
+  "input_dir": "data/updec_webb/F277Wb",
+  "frame_count": 11,
+  "dimensions_seen": [
+    [
+      4752,
+      4752
+    ]
+  ],
+  "output": "8-bit grayscale PNG",
+  "extension": "SCI",
+  "nan_handling": "NaN to 0; infinities clipped to 0/255",
+  "intensity_mapping": {
+    "scope": "global across the F277Wb products",
+    "low_percentile": 0.5,
+    "low_value": -0.010737089524045586,
+    "high_percentile": 99.9,
+    "high_value": 2.9205703625683626
+  }
+}

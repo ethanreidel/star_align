@@ -1,7 +1,4 @@
 import numpy as np
-import cv2
-import matplotlib.pyplot as plt
-from decorator import debug_numpy
 
 def create_histogram(img):
     histogram = np.zeros(256)
@@ -61,31 +58,3 @@ def otsu_threshold(img):
             best_variance = variance
     thresholded = np.where(img > best_threshold, 255, 0)
     return thresholded
-
-def main():
-    img = cv2.imread("/home/ethanreidel/DIP_Final_Project/data/09_open_cluster_M37_png/Light0001.png", cv2.IMREAD_GRAYSCALE).astype(np.uint8)
-
-    img_blurred = cv2.GaussianBlur(img, (5, 5), 0)
-
-    ret, otsu_cv2 = cv2.threshold(img_blurred, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
-
-
-    cv2.imwrite("cv2otsu.jpg", otsu_cv2)
-
-    #optimal threshold
-    thresholded = otsu_threshold(img_blurred)
-
-    rows, cols = img.shape
-
-    
-
-    cv2.imwrite("difference.png", np.abs(otsu_cv2-output))
-    
-    return output
-
-
-
-
-
-if __name__ == "__main__":
-    main()

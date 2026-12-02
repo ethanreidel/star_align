@@ -1,0 +1,25 @@
+{
+  "source": "UPdec-Webb, China-VO DOI 10.12149/101436",
+  "input_dir": "data/updec_webb/F356Wb",
+  "frame_count": 9,
+  "dimensions_seen": [
+    [
+      4700,
+      4700
+    ],
+    [
+      4752,
+      4752
+    ]
+  ],
+  "output": "8-bit grayscale PNG",
+  "extension": "SCI",
+  "nan_handling": "NaN to 0; infinities clipped to 0/255",
+  "intensity_mapping": {
+    "scope": "global across the F356Wb products",
+    "low_percentile": 0.5,
+    "low_value": -0.009893471100367606,
+    "high_percentile": 99.9,
+    "high_value": 2.3230162160397896
+  }
+}
